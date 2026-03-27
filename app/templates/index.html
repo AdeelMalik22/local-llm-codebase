@@ -1,0 +1,55 @@
+<!-- app/templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Codebase Chat Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <h1>Codebase Chat Assistant</h1>
+      <p>Upload a ZIP, then ask questions about the code.</p>
+    </header>
+
+    <section class="card">
+      <h2>1) Upload Project ZIP</h2>
+      <form id="upload-form" class="form-grid">
+        <div>
+          <label for="project-id">Project ID</label>
+          <input id="project-id" type="text" value="default_project" required />
+        </div>
+
+        <div>
+          <label for="zip-file">ZIP File</label>
+          <input id="zip-file" type="file" accept=".zip" required />
+        </div>
+
+        <button id="upload-btn" type="submit">Upload and Index</button>
+      </form>
+      <pre id="upload-result" class="result-box"></pre>
+    </section>
+
+    <section class="card">
+      <h2>2) Ask Questions</h2>
+
+      <div id="chat-history" class="chat-history">
+        <div class="empty-state">No messages yet. Upload a project and ask a question to get started.</div>
+      </div>
+
+      <form id="chat-form" class="form-grid">
+        <div>
+          <label for="question">Question</label>
+          <textarea id="question" rows="4" placeholder="What does the auth middleware do?" required></textarea>
+        </div>
+
+        <button id="ask-btn" type="submit">Ask</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
