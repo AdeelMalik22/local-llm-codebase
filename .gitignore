@@ -1,0 +1,5 @@
+uploads/
+vectorstore/
+.venv/
+__pycache__/
+*.pkl
